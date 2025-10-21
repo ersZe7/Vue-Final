@@ -1,4 +1,3 @@
-// src/router/index.js
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '@/pages/Home.vue'
 import MovieDetail from '@/pages/MovieDetail.vue'
@@ -11,21 +10,15 @@ const router = createRouter({
     routes: [
         { path: '/', component: Home },
         { path: '/movie/:id', component: MovieDetail, props: true },
-        { path: '/favorites', component: Favorites, meta: { requireAuth: true } },
+        { path: '/favorites', component: Favorites },
         { path: '/auth', component: Auth }
     ],
-    scrollBehavior() {
-        return { top: 0 }
-    }
+    scrollBehavior: () => ({ top: 0 })
 })
 
-router.beforeEach(async (to) => {
+router.beforeEach(async () => {
     const a = useAuthStore()
     if (!a.ready) await a.init()
-
-    if (to.meta.requireAuth && !a.user) {
-        return { path: '/auth', query: { next: to.fullPath } }
-    }
 })
 
 export default router
